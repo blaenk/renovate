@@ -4,5 +4,21 @@
   "automerge": true,
   "assignees": ["blaenk"],
   "assignAutomerge": true,
-  "schedule": ["after 5pm on friday"]
+  "schedule": ["after 5pm on friday"],
+  "osvVulnerabilityAlerts": true,
+  "packageRules": [
+    {
+      "description": "A Go module release is 3 days old before it is proposed, the age Renovate's own security:minimumReleaseAge presets use for npm, PyPI and crates (there is none for Go). Only the update types Renovate can date: it holds an update with no release time for good. A security update is not held (vulnerabilityAlerts has no minimum age).",
+      "matchDatasources": ["go"],
+      "matchUpdateTypes": ["major", "minor", "patch", "digest"],
+      "minimumReleaseAge": "3 days"
+    },
+    {
+      "description": "The same 3 days for GitHub Actions, which run with the repository's token and secrets. Only actions resolved from GitHub tags, which carry a release time. A digest update is aged against the release time of the version it belongs to, so a tag moved to new commits is not caught by this.",
+      "matchManagers": ["github-actions"],
+      "matchDatasources": ["github-tags"],
+      "matchUpdateTypes": ["major", "minor", "patch", "digest"],
+      "minimumReleaseAge": "3 days"
+    }
+  ]
 }
